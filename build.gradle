@@ -1,0 +1,24 @@
+plugins {
+    id 'java'
+}
+
+group 'org.example'
+version '1.0-SNAPSHOT'
+
+subprojects {
+    afterEvaluate {
+        apply plugin: 'java'
+
+        repositories {
+            mavenCentral()
+        }
+
+        dependencies {
+            implementation 'org.jetbrains:annotations:13.0'
+            annotationProcessor 'org.projectlombok:lombok:1.18.10'
+
+            compileOnly 'com.github.jsqlparser:jsqlparser:4.4'
+            compileOnly 'org.projectlombok:lombok:1.18.10'
+        }
+    }
+}
