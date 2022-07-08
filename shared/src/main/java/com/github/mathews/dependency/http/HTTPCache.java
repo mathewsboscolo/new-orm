@@ -19,5 +19,6 @@ public class HTTPCache {
         this.urlCache = CacheBuilder.newBuilder().weakValues().build(
             CacheLoader.from($ -> URLs.getBytes($, userAgent))
         );
+
     }
 }

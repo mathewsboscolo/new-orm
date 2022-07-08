@@ -30,7 +30,7 @@ public final class Streams
     }
 
     @NotNull
-    public static byte @NotNull [] toByteArray(@NotNull final InputStream stream)
+    public static byte[] toByteArray(@NotNull final InputStream stream)
     {
         try (final InputStream in = stream)
         {
