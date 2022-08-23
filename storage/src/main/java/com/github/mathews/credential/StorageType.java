@@ -3,7 +3,6 @@ package com.github.mathews.credential;
 import com.github.mathews.credential.executor.StorageExecutor;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
-import org.jetbrains.annotations.NotNull;
 
 /**
  * @author github.com/Mboscolo1
@@ -25,7 +24,7 @@ public enum StorageType {
     private final String driverClass;
     private final StorageExecutor storageExecutor;
 
-    private static String format(@NotNull String driver, @NotNull StorageEntity storageEntity) {
+    private static String format(String driver, StorageEntity storageEntity) {
         final StorageCredentials credentials = storageEntity.getCredentials();
 
         return String.format("jdbc:%s::/%s:%d/%s",

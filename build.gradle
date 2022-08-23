@@ -1,6 +1,5 @@
 plugins {
     id 'java'
-    id 'com.github.johnrengelman.shadow' version '5.2.0'
 }
 
 group 'org.example'
@@ -15,13 +14,10 @@ subprojects {
         }
 
         dependencies {
-            implementation 'org.jetbrains:annotations:13.0'
             annotationProcessor 'org.projectlombok:lombok:1.18.10'
 
             compileOnly 'com.github.jsqlparser:jsqlparser:4.4'
             compileOnly 'org.projectlombok:lombok:1.18.10'
-
-            implementation group: 'org.eclipse.aether', name: 'aether-api', version: '1.1.0'
         }
     }
 }
