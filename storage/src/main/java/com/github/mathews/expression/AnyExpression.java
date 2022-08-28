@@ -1,27 +1,25 @@
 package com.github.mathews.expression;
 
+import lombok.RequiredArgsConstructor;
 import net.sf.jsqlparser.expression.Expression;
 import net.sf.jsqlparser.expression.ExpressionVisitor;
 import net.sf.jsqlparser.parser.ASTNodeAccessImpl;
 
 import java.util.Optional;
 
-public class AnyExpression extends ASTNodeAccessImpl implements Expression {
+@RequiredArgsConstructor
+public class AnyExpression<T> extends ASTNodeAccessImpl implements Expression {
 
-    private final Optional<?> value;
-
-    public <V> AnyExpression(V value) {
-        this.value = Optional.of(value);
-    }
+    private final T value;
 
     @Override
     public void accept(ExpressionVisitor expressionVisitor) {}
 
     @Override
     public String toString()  {
-        if (!value.isPresent()) return "";
-        if (value.get() instanceof String) return "'" + value.get() + "'";
+        if (value == null) return "";
+        if (value instanceof String) return "'" + value + "'";
 
-        return value.get().toString();
+        return value.toString();
     }
 }

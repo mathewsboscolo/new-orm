@@ -1,5 +1,6 @@
 package com.github.mathews;
 
+import com.github.mathews.expression.AnyExpression;
 import com.github.mathews.processor.AnnotationProcessor;
 import com.github.mathews.processor.DependencyProcessor;
 import lombok.Getter;
@@ -32,6 +33,7 @@ public class DatabaseOrm {
     }
 
     public static void main(String[] args) {
-        new DatabaseOrm();
+        AnyExpression<?> expression = new AnyExpression<>("ovo");
+        System.out.println(expression);
     }
 }

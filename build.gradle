@@ -16,6 +16,9 @@ subprojects {
         dependencies {
             annotationProcessor 'org.projectlombok:lombok:1.18.10'
 
+            implementation 'org.jetbrains:annotations:13.0'
+            annotationProcessor 'org.projectlombok:lombok:1.18.10'
+
             compileOnly 'com.github.jsqlparser:jsqlparser:4.4'
             compileOnly 'org.projectlombok:lombok:1.18.10'
         }
