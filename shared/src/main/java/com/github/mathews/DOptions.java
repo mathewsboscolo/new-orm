@@ -1,7 +1,6 @@
 package com.github.mathews;
 
 import com.google.common.base.Objects;
-import com.sxtanna.util.Urls;
 import org.jetbrains.annotations.NotNull;
 
 public final class DOptions {

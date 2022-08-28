@@ -2,7 +2,6 @@ package com.github.mathews;
 
 import com.github.mathews.processor.AnnotationProcessor;
 import com.github.mathews.processor.DependencyProcessor;
-import com.sxtanna.base.Dependency;
 import lombok.Getter;
 import lombok.SneakyThrows;
 import net.sf.jsqlparser.parser.CCJSqlParserUtil;
