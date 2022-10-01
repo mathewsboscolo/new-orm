@@ -1,7 +1,11 @@
-package com.github.mathews;
+package com.github.mathews.dependency;
 
+import com.github.mathews.helper.Urls;
 import com.google.common.base.Objects;
 import org.jetbrains.annotations.NotNull;
+
+import java.io.File;
+import java.util.concurrent.CompletableFuture;
 
 /**
  * The Core component of this Util
@@ -178,14 +182,7 @@ public final class Dependency {
 		return Objects.hashCode(getVersion(), getGroupId(), getArtifactId());
 	}
 
-	@Override
-	public String toString() {
-		return Objects.toStringHelper(this)
-				.add("name", name)
-				.add("version", version)
-				.add("groupId", groupId)
-				.add("artifactId", artifactId)
-				.toString();
-	}
-
+    public CompletableFuture<File> download(String folder) {
+        return Urls.download(this, new File(folder));
+    }
 }

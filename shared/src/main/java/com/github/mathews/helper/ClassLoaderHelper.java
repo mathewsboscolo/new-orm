@@ -2,6 +2,8 @@ package com.github.mathews.helper;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.net.MalformedURLException;
+import java.net.URI;
 import java.net.URL;
 import java.net.URLClassLoader;
 
@@ -43,15 +45,17 @@ public class ClassLoaderHelper
         throw new AssertionError("This class cannot be instantiated.");
     }
 
-    public static void addURL(final URLClassLoader classLoader, final URL url)
+    public static void addURL(final URLClassLoader classLoader, final URI url)
     {
         try
         {
-            ADD_URL_METHOD.invoke(classLoader, url);
+            ADD_URL_METHOD.invoke(classLoader, url.toURL());
         }
         catch (IllegalAccessException | InvocationTargetException exception)
         {
             throw new IllegalArgumentException(exception);
+        } catch (MalformedURLException e) {
+            throw new RuntimeException(e);
         }
     }
 

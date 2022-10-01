@@ -19,7 +19,9 @@ public class QueryBuilder {
     private final QueryType queryType;
 
     private Table table;
+
     private String query;
+    private String[] columns;
 
     private Statement statement;
     private BinaryExpression whereExpression;
@@ -34,6 +36,7 @@ public class QueryBuilder {
     }
 
     public QueryBuilder column(String... columns) {
+        this.columns = columns;
         return this;
     }
 
@@ -42,7 +45,7 @@ public class QueryBuilder {
 
         final SelectExpression selectExpression = new SelectExpression();
         selectExpression.setLeftExpression(new Column(leftValue));
-        selectExpression.setRightExpression(new AnyExpression(rightValue));
+        selectExpression.setRightExpression(new AnyExpression<>(rightValue));
 
         this.whereExpression = selectExpression;
         return this;

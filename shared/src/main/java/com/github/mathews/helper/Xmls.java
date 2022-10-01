@@ -1,7 +1,6 @@
-package com.github.mathews;
+package com.github.mathews.helper;
 
-import com.sxtanna.DLoader;
-import com.sxtanna.base.Dependency;
+import com.github.mathews.dependency.Dependency;
 import org.apache.commons.io.FileUtils;
 import org.jetbrains.annotations.NotNull;
 import org.w3c.dom.Document;
@@ -18,7 +17,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.logging.Level;
 
 /**
  * Handy Dandy Utility class for reading POM Files
@@ -63,8 +61,6 @@ public final class Xmls {
 			NodeList pomDependencies = document.getElementsByTagName(TAG_DEPENDENCY);
 			if (pomDependencies == null) return Collections.emptyList();
 
-			DLoader.debug(" ", "Found " + pomDependencies.getLength() + " Dependencies" + " ");
-
 			for (int i = 0; i < pomDependencies.getLength(); i++) {
 				Element dependency = ((Element) pomDependencies.item(i));
 
@@ -73,7 +69,6 @@ public final class Xmls {
 				final String scope      = readTag(dependency, TAG_SCOPE);
 
 				if (!scope.equals(SCOPE_ONE) && !scope.equals(SCOPE_TWO)) {
-					DLoader.debug("Skipping " + groupId + ":" + artifactId + ", its scope is '" + scope + "'");
 					continue;
 				}
 
@@ -87,13 +82,10 @@ public final class Xmls {
 				final String optional = readTag(dependency, TAG_OPTIONAL);
 				if (!optional.isEmpty() && optional.equalsIgnoreCase("true")) continue;
 
-				DLoader.debug("Child >  GroupId " + groupId + ", ArtifactId " + artifactId + ", Version " + version + "  < Child");
-
 				dependencies.add(new Dependency(groupId + ':' + artifactId + ':' + version, version, groupId, artifactId));
 			}
 
 		} catch (Exception e) {
-			DLoader.log(Level.SEVERE, "Failed to load dependencies for pom " + pomFile.getName());
 			e.printStackTrace();
 
 			return Collections.emptyList();
@@ -121,14 +113,12 @@ public final class Xmls {
 			final String buildNumber = readTag(snapshot, "buildNumber");
 
 			final String latestSnapshot = dependency.getVersion().replace("SNAPSHOT", timestamp + "-" + buildNumber);
-			DLoader.debug("Latest Snapshot version of " + dependency.getName() + " is " + latestSnapshot);
 
 			FileUtils.forceDelete(metaFile);
 
 			return latestSnapshot;
 
 		} catch (Exception e) {
-			DLoader.log(Level.SEVERE, "Failed to load meta for snapshot of  " + dependency);
 			e.printStackTrace();
 		}
 

@@ -25,10 +25,11 @@ public class AnnotationProcessor {
             new SubTypesScanner(), new TypeAnnotationsScanner()
         );
         this.service = new EntitySubscriptionService();
+
         process(Entity.class, (annotation, clazz) -> service.subscribe((Entity) annotation, clazz));
     }
 
-    private <T> void process(
+    private <T extends Annotation> void process(
         Class<? extends Annotation> annotation, BiFunction<T, Class<?>, Boolean> function
     ) {
         for (Class<?> clazz : this.reflections.getTypesAnnotatedWith(annotation))

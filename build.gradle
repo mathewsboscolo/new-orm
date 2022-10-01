@@ -1,5 +1,6 @@
 plugins {
     id 'java'
+    id 'com.github.johnrengelman.shadow' version '5.2.0'
 }
 
 group 'org.example'
@@ -14,10 +15,10 @@ subprojects {
         }
 
         dependencies {
-            annotationProcessor 'org.projectlombok:lombok:1.18.10'
-
             implementation 'org.jetbrains:annotations:13.0'
             annotationProcessor 'org.projectlombok:lombok:1.18.10'
+
+            compileOnly 'com.google.guava:guava:19.0'
 
             compileOnly 'com.github.jsqlparser:jsqlparser:4.4'
             compileOnly 'org.projectlombok:lombok:1.18.10'

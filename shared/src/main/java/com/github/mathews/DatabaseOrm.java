@@ -1,12 +1,9 @@
 package com.github.mathews;
 
-import com.github.mathews.expression.AnyExpression;
 import com.github.mathews.processor.AnnotationProcessor;
 import com.github.mathews.processor.DependencyProcessor;
 import lombok.Getter;
-import lombok.SneakyThrows;
-import net.sf.jsqlparser.parser.CCJSqlParserUtil;
-import net.sf.jsqlparser.statement.Statement;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * @author github.com/Mboscolo1
@@ -14,26 +11,23 @@ import net.sf.jsqlparser.statement.Statement;
 @Getter
 public class DatabaseOrm {
 
-    /*private final Storage storage;*/
-    private final Dependency dependency = new Dependency("JSQLParser", "4.4",
-        "com.github.jsqlparser", "jsqlparser");
+    private final Storage storage;
+    private final AnnotationProcessor annotationProcessor;
 
-    @SneakyThrows
-    public DatabaseOrm(/*@NotNull Storage storage*/) {
-        new DependencyProcessor(
-            "orm-libs",
-            "com.github.jsqlparser:jsqlparser:4.4",
-            "org.reflections:reflections:0.9.11",
-            "org.apache.commons:commons-lang3:3.0"
-        );
-        new AnnotationProcessor();
+    public DatabaseOrm(@NotNull String dependencyFolder, @NotNull Storage storage) {
+        new DependencyProcessor(dependencyFolder,
+            "JSQLParser:com.github.jsqlparser:jsqlparser:4.4",
+            "Reflections:org.reflections:reflections:0.9.11",
+            "ApacheIO:org.apache.commons:commons-lang3:3.0",
+            "Guava:com.google.guava:guava:30.0-android",
+            "Javassist:org.javassist:javassist:3.29.2-GA"
+        ).download().applyClassloader();
 
-        final Statement parse = CCJSqlParserUtil.parse("SELECT * FROM x;");
-        System.out.println(parse);
+        this.annotationProcessor = new AnnotationProcessor();
+        this.storage = storage;
     }
 
-    public static void main(String[] args) {
-        AnyExpression<?> expression = new AnyExpression<>("ovo");
-        System.out.println(expression);
+    public static void main(String[] args)  {
+        new DatabaseOrm("dependencies", new Storage(null, null));
     }
 }

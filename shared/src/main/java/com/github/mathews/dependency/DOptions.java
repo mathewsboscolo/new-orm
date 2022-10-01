@@ -1,5 +1,6 @@
-package com.github.mathews;
+package com.github.mathews.dependency;
 
+import com.github.mathews.helper.Urls;
 import com.google.common.base.Objects;
 import org.jetbrains.annotations.NotNull;
 
@@ -46,14 +47,6 @@ public final class DOptions {
 	@Override
 	public int hashCode() {
 		return Objects.hashCode(getCustomRepository(), isAlwaysUpdate());
-	}
-
-	@Override
-	public String toString() {
-		return Objects.toStringHelper(this)
-				.add("customRepository", getCustomRepository())
-				.add("alwaysUpdate", alwaysUpdate)
-				.toString();
 	}
 
 }

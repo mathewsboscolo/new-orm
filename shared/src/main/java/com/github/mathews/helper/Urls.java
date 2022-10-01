@@ -1,9 +1,7 @@
-package com.github.mathews;
+package com.github.mathews.helper;
 
-import com.google.common.hash.Hashing;
-import com.google.common.io.Files;
+import com.github.mathews.dependency.Dependency;
 import org.apache.commons.io.FileUtils;
-import org.apache.commons.io.IOUtils;
 import org.jetbrains.annotations.NotNull;
 
 import java.io.File;
@@ -13,8 +11,8 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
-import java.util.logging.Level;
 import java.util.stream.Collectors;
 
 /**
@@ -114,17 +112,15 @@ public final class Urls {
 	 *
 	 * @param dependency The Dependency to be downloaded
 	 * @param folder     The Folder where the files will be saved
-	 * @param whenDone   Operation to be ran when they are downloaded, first File is the Jar, second is the POM
 	 */
-	@SuppressWarnings("ResultOfMethodCallIgnored")
-	public static void download(@NotNull Dependency dependency, @NotNull File folder, @NotNull BiConsumer<File, File> whenDone) {
+
+	public static CompletableFuture<File> download(@NotNull Dependency dependency, @NotNull File folder) {
 		final File jarFile = new File(folder, dependency.getJarName()), pomFile = new File(folder, dependency.getPomName());
 
 		boolean alwaysUpdate = dependency.getOptions().isAlwaysUpdate(), isSnapShot = dependency.getVersion().endsWith("-SNAPSHOT");
 
 		if (jarFile.exists() && !isSnapShot && !alwaysUpdate) {
-			whenDone.accept(jarFile, pomFile);
-			return;
+			return CompletableFuture.completedFuture(jarFile);
 		}
 
 		if (!folder.exists()) folder.mkdirs();
@@ -143,8 +139,7 @@ public final class Urls {
 
 				final File latestFile = new File(folder, latestFileName);
 				if (latestFile.exists() && !alwaysUpdate) {
-					whenDone.accept(jarFile, pomFile);
-					return;
+					return CompletableFuture.completedFuture(jarFile);
 				} else {
 					if (pomFile.exists()) FileUtils.forceDelete(pomFile);
 					if (jarFile.exists()) FileUtils.forceDelete(jarFile);
@@ -162,16 +157,15 @@ public final class Urls {
 			tryDownload(pomUrl, pomFile, customRepo);
 			tryDownload(jarUrl, jarFile, customRepo);
 
-			whenDone.accept(jarFile, pomFile);
+			return CompletableFuture.completedFuture(jarFile);
 		} catch (Exception e) {
-			e.printStackTrace();
-			DLoader.log(Level.SEVERE, "Failed to download dependency " + dependency.getName());
+
 		}
+        return null;
 	}
 
 
 	private static void tryDownload(@NotNull String fileUrl, @NotNull File file, @NotNull String... customUrl) throws Exception {
-		DLoader.debug("Attempting to download " + fileUrl);
 
 		if (customUrl.length > 0 && !customUrl[0].isEmpty()) {
 			openStream(customUrl[0] + fileUrl, (url, stream) -> pullFromStreamToFile(stream, url, file));
@@ -210,11 +204,11 @@ public final class Urls {
 		try {
 			FileUtils.copyInputStreamToFile(stream, file);
 
-			if (!file.getName().endsWith(".jar") || !DLoader.isEnforcingFileCheck()) return;
+			if (!file.getName().endsWith(".jar") ) return;
 
 			openStream(url + ".sha1", (shaUrl, shaStream) -> {
 
-				try {
+				/*try {
 					final String mavenSha1 = IOUtils.toString(shaStream);
 					final String fileSha1  = Files.hash(file, Hashing.sha1()).toString();
 
@@ -224,9 +218,7 @@ public final class Urls {
 					}
 
 
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
+				} catch (Exception e) {}*/
 			});
 
 		} catch (IOException e) {
