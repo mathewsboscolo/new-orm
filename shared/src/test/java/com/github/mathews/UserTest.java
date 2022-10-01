@@ -3,19 +3,21 @@ package com.github.mathews;
 import com.github.mathews.annotation.Column;
 import com.github.mathews.annotation.Entity;
 import com.github.mathews.annotation.Id;
-import lombok.RequiredArgsConstructor;
 
 /**
  * @author github.com/Mboscolo1
  */
-@Entity(table = "a")
-@RequiredArgsConstructor
-public class Test {
+@Entity(table = "tabela")
+public class UserTest {
 
     @Id
-    @Column(name = "z")
     private final long id;
 
-    @Column(name = "c")
-    private final String c;
+    @Column(name = "username", value = "VARCHAR(32)")
+    private final String name;
+
+    public UserTest(long id, String name) {
+        this.id = id;
+        this.name = name;
+    }
 }

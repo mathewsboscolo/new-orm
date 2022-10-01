@@ -18,4 +18,12 @@ dependencies {
 
     compileOnly 'org.reflections:reflections:0.9.11'
     compileOnly 'com.google.guava:guava:30.0-android'
+
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.9.0'
+
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.9.0'
+}
+
+test {
+    useJUnitPlatform()
 }

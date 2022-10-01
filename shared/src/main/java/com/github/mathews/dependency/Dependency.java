@@ -168,16 +168,6 @@ public final class Dependency {
 
 
 	@Override
-	public boolean equals(Object o) {
-		if (this == o) return true;
-		if (!(o instanceof Dependency)) return false;
-		Dependency that = (Dependency) o;
-		return Objects.equal(getVersion(), that.getVersion()) &&
-				Objects.equal(getGroupId(), that.getGroupId()) &&
-				Objects.equal(getArtifactId(), that.getArtifactId());
-	}
-
-	@Override
 	public int hashCode() {
 		return Objects.hashCode(getVersion(), getGroupId(), getArtifactId());
 	}

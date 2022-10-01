@@ -27,9 +27,9 @@ public class DependencyProcessor {
     }
 
     @SneakyThrows
-    public DependencyProcessor applyClassloader() {
+    public void applyClassloader() {
         final File folder = new File(rawFolder);
-        if (!folder.isDirectory()) return this;
+        if (!folder.isDirectory()) return;
 
         final URLClassLoader systemClassLoader = (URLClassLoader) ClassLoader.getSystemClassLoader();
         for (File file : Objects.requireNonNull(folder.listFiles())) {
@@ -38,7 +38,6 @@ public class DependencyProcessor {
             System.out.println("loaded on classloader -> " + file.getName());
             ClassLoaderHelper.addURL(systemClassLoader, file.toURI());
         }
-        return this;
     }
 
     private Dependency parse(String[] split) {
