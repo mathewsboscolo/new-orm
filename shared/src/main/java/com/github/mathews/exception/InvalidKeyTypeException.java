@@ -2,8 +2,6 @@ package com.github.mathews.exception;
 
 import com.github.mathews.repository.EntityRepository;
 
-import java.lang.reflect.Field;
-
 /**
  * @author github.com/Mboscolo1
  */

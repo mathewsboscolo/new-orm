@@ -16,7 +16,7 @@ public class EntitySubscriptionService implements SubscriptionService<Entity, En
     public boolean subscribe(Entity annotation, Class<?> clazz) {
         final EntitySubscription subscription = readAnnotation(annotation, clazz);
         subscriptions.add(subscription);
-        System.out.println("id=" + subscription.getKey().name() + "/columns=" + subscription.getColumns());
+        System.out.println("id=" + subscription.getKey().getName() + "/columns=" + subscription.getColumns());
 
         return false;
     }

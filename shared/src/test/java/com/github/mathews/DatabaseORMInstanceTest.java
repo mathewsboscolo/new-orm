@@ -1,5 +1,6 @@
 package com.github.mathews;
 
+import com.github.mathews.exception.InvalidKeyTypeException;
 import com.github.mathews.exception.InvalidRepositoryException;
 import com.github.mathews.processor.AnnotationProcessor;
 import com.github.mathews.subscription.EntitySubscription;
@@ -12,6 +13,8 @@ import org.junit.jupiter.api.Test;
  * @author github.com/Mboscolo1
  */
 public class DatabaseORMInstanceTest {
+    private CustomRepository repository;
+
     private static DatabaseOrm databaseOrm;
 
     @BeforeAll
@@ -35,16 +38,18 @@ public class DatabaseORMInstanceTest {
     }
 
     @Test
-    public void checkRepositories() throws InvalidRepositoryException {
+    public void checkRepositories() throws InvalidRepositoryException, InvalidKeyTypeException {
         final AnnotationProcessor annotationProcessor = databaseOrm.getAnnotationProcessor();
         final EntitySubscriptionService service = annotationProcessor.getService();
 
         final UserTest test = new UserTest(3, "teste");
         final EntitySubscription subscription = service.findSubscription(test.getClass());
 
-        final CustomRepository customRepository = new CustomRepository(subscription);
-        customRepository.insert(test);
+        this.repository = new CustomRepository(subscription);
+        repository.insert(test);
+        repository.delete(3L);
 
-        Assertions.assertEquals(customRepository.getSubscription(), subscription);
+        Assertions.assertEquals(repository.getSubscription(), subscription);
     }
+
 }
