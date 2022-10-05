@@ -28,6 +28,8 @@ public class DatabaseOrm {
     }
 
     public static void main(String[] args)  {
-        new DatabaseOrm("dependencies", new Storage(null, null));
+        new DatabaseOrm("dependencies",
+            new Storage(null, null)
+        );
     }
 }

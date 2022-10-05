@@ -10,7 +10,7 @@ import com.github.mathews.annotation.Id;
 @Entity(table = "tabela")
 public class UserTest {
 
-    @Id
+    @Id(name = "coluna_id")
     private final long id;
 
     @Column(name = "username", value = "VARCHAR(32)")

@@ -1,6 +1,7 @@
 package com.github.mathews.subscription;
 
 import com.github.mathews.annotation.Column;
+import com.github.mathews.annotation.Id;
 import lombok.Data;
 import lombok.SneakyThrows;
 import org.apache.commons.lang3.reflect.FieldUtils;
@@ -16,6 +17,8 @@ import java.util.stream.Collectors;
 @Data
 public class EntitySubscription {
 
+    private final Field key;
+
     private final String name, table;
     private final Class<?> subscription;
 
@@ -25,6 +28,11 @@ public class EntitySubscription {
     public EntitySubscription(String table, Class<?> subscription) {
         this.table = table;
         this.subscription = subscription;
+
+        this.key = Arrays.stream(subscription.getDeclaredFields())
+            .filter(field -> field.isAnnotationPresent(Id.class))
+            .findFirst()
+            .orElse(null);
 
         this.fields = Arrays.stream(subscription.getDeclaredFields())
             .filter(field -> field.getAnnotations().length != 0)
@@ -39,7 +47,7 @@ public class EntitySubscription {
     }
 
     @SneakyThrows
-    private Object getValue(Object clazz, Field field) {
-        return FieldUtils.readDeclaredField(clazz, field.getName());
+    public Object getValue(Object clazz, Field field) {
+        return FieldUtils.readDeclaredField(clazz, field.getName(), true);
     }
 }
