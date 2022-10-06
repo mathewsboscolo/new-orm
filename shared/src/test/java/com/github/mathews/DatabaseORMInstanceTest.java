@@ -42,7 +42,7 @@ public class DatabaseORMInstanceTest {
         final AnnotationProcessor annotationProcessor = databaseOrm.getAnnotationProcessor();
         final EntitySubscriptionService service = annotationProcessor.getService();
 
-        final UserTest test = new UserTest(3, "teste");
+        final UserTest test = new UserTest(1, "valor2");
         final EntitySubscription subscription = service.findSubscription(test.getClass());
 
         this.repository = new CustomRepository(subscription);
@@ -51,5 +51,4 @@ public class DatabaseORMInstanceTest {
 
         Assertions.assertEquals(repository.getSubscription(), subscription);
     }
-
 }
