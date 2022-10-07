@@ -4,8 +4,8 @@ plugins {
     id 'com.github.johnrengelman.shadow' version '5.2.0'
 }
 
-group 'org.example'
-version '1.0-SNAPSHOT'
+group 'com.github.mathews'
+version '1.0.1'
 
 publishing {
     repositories {
@@ -13,8 +13,8 @@ publishing {
             name = "GitHubPackages"
             url = uri("https://maven.pkg.github.com/mathewsboscolo/new-orm")
             credentials {
-                username = project.findProperty("username")
-                token = project.findProperty("token")
+                username = project.findProperty("user")
+                password = project.findProperty("token")
             }
         }
     }
