@@ -1,18 +1,14 @@
 package com.github.mathews.repository;
 
-import com.github.mathews.annotation.Column;
 import com.github.mathews.exception.InvalidKeyTypeException;
 import com.github.mathews.exception.InvalidRepositoryException;
-import com.github.mathews.query.QueryBuilder;
-import com.github.mathews.query.QueryType;
 import com.github.mathews.subscription.EntitySubscription;
 import lombok.Getter;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.ParameterizedType;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.stream.Collectors;
+import java.util.Collection;
+import java.util.Collections;
 
 /**
  * @author github.com/Mboscolo1
@@ -41,5 +37,9 @@ public abstract class EntityRepository<K, T> implements RepositoryValidator {
 
     public void delete(K key) throws InvalidKeyTypeException {
         if (isKeyTypeAssignedValid(keyType, subscription)) throw new InvalidKeyTypeException(key, this);
+    }
+
+    public Collection<T> selectAll() {
+        return Collections.emptyList();
     }
 }

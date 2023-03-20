@@ -1,7 +1,7 @@
 package com.github.mathews.adapter;
 
+import com.github.mathews.QueryBuilderParser;
 import com.github.mathews.query.QueryBuilder;
-import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
 import net.sf.jsqlparser.expression.operators.relational.ExpressionList;
 import net.sf.jsqlparser.statement.StatementVisitorAdapter;
@@ -12,14 +12,19 @@ import net.sf.jsqlparser.statement.replace.Replace;
 import net.sf.jsqlparser.statement.select.Select;
 import net.sf.jsqlparser.util.SelectUtils;
 
-@RequiredArgsConstructor
 public class StatementAdapter extends StatementVisitorAdapter {
 
     private final QueryBuilder queryBuilder;
+    private final QueryBuilderParser parser;
+
+    public StatementAdapter(QueryBuilder queryBuilder) {
+        this.queryBuilder = queryBuilder;
+        this.parser = new QueryBuilderParser(queryBuilder);
+    }
 
     @Override
     public void visit(Insert insert) {
-        /*insert.addColumns(queryBuilder.getColumns());*/
+        insert.addColumns(parser.getColumns());
         insert.setTable(queryBuilder.getTable());
 
         final ExpressionList list = new ExpressionList();

@@ -10,7 +10,6 @@ public final class DOptions {
 	private String  customRepository;
 	private boolean alwaysUpdate;
 
-
 	DOptions(@NotNull String customRepository, boolean alwaysUpdate) {
 		this.customRepository = customRepository;
 		this.alwaysUpdate = alwaysUpdate;

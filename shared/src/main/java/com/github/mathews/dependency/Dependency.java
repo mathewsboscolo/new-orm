@@ -172,7 +172,7 @@ public final class Dependency {
 		return Objects.hashCode(getVersion(), getGroupId(), getArtifactId());
 	}
 
-    public CompletableFuture<File> download(String folder) {
-        return Urls.download(this, new File(folder));
+    public CompletableFuture<File> download(File folder) {
+        return Urls.download(this, folder);
     }
 }

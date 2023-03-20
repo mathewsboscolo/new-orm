@@ -21,7 +21,9 @@ public class QueryBuilder {
     private Table table;
 
     private String query;
-    private String[] columns;
+    private String[] columns, withList;
+
+    private int limit;
 
     private Statement statement;
     private BinaryExpression whereExpression;
@@ -35,8 +37,22 @@ public class QueryBuilder {
         return this;
     }
 
-    public QueryBuilder column(String... columns) {
+    public QueryBuilder columns(String... columns) {
         this.columns = columns;
+        return this;
+    }
+
+    public QueryBuilder withList(String... values) {
+        if (this.queryType != QueryType.SELECT) return this;
+
+        this.withList = values;
+        return this;
+    }
+
+    public QueryBuilder limit(int limit) {
+        if (this.queryType != QueryType.SELECT) return this;
+
+        this.limit = limit;
         return this;
     }
 
