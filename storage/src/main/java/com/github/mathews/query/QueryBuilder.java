@@ -16,17 +16,17 @@ import net.sf.jsqlparser.statement.Statement;
 @Getter
 @Setter
 public class QueryBuilder {
-    private final QueryType queryType;
 
+    private int limit;
     private Table table;
 
     private String query;
-    private String[] columns, withList;
-
-    private int limit;
+    private String[] columns, withList, values;
 
     private Statement statement;
     private BinaryExpression whereExpression;
+
+    private final QueryType queryType;
 
     public QueryBuilder(QueryType queryType) {
         this.queryType = queryType;
@@ -42,10 +42,10 @@ public class QueryBuilder {
         return this;
     }
 
-    public QueryBuilder withList(String... values) {
+    public QueryBuilder withList(String... listValues) {
         if (this.queryType != QueryType.SELECT) return this;
 
-        this.withList = values;
+        this.withList = listValues;
         return this;
     }
 
@@ -56,8 +56,14 @@ public class QueryBuilder {
         return this;
     }
 
+    public QueryBuilder values(String... values) {
+        this.values = values;
+        return this;
+    }
+
     public QueryBuilder where(String leftValue, Object rightValue) {
-        if (this.queryType != QueryType.SELECT && this.queryType != QueryType.DELETE) return this;
+        if (this.queryType != QueryType.SELECT && this.queryType != QueryType.DELETE
+            && this.queryType != QueryType.UPDATE) return this;
 
         final SelectExpression selectExpression = new SelectExpression();
         selectExpression.setLeftExpression(new Column(leftValue));

@@ -21,7 +21,13 @@ public class DatabaseOrm {
             "ApacheIO:org.apache.commons:commons-lang3:3.0",
             "Guava:com.google.guava:guava:30.0-android",
             "Javassist:org.javassist:javassist:3.29.2-GA"
-        ).download().applyClassloader();
+        ).download().whenComplete(($, throwable) -> {
+            if (throwable != null) throwable.printStackTrace();
+            else System.out.println("Downloaded dependencies");
+        }).thenRun(() -> {
+            new DependencyProcessor(dependencyFolder).applyClassloader();
+            System.out.println("Applied classloader");
+        });
 
         this.annotationProcessor = new AnnotationProcessor();
         this.storage = storage;
@@ -31,5 +37,6 @@ public class DatabaseOrm {
         new DatabaseOrm("dependencies",
             new Storage(null, null)
         );
+
     }
 }

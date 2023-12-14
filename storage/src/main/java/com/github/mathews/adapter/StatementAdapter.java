@@ -3,14 +3,23 @@ package com.github.mathews.adapter;
 import com.github.mathews.QueryBuilderParser;
 import com.github.mathews.query.QueryBuilder;
 import lombok.SneakyThrows;
+import net.sf.jsqlparser.expression.Expression;
+import net.sf.jsqlparser.expression.StringValue;
 import net.sf.jsqlparser.expression.operators.relational.ExpressionList;
+import net.sf.jsqlparser.schema.Column;
 import net.sf.jsqlparser.statement.StatementVisitorAdapter;
 import net.sf.jsqlparser.statement.create.table.CreateTable;
 import net.sf.jsqlparser.statement.delete.Delete;
 import net.sf.jsqlparser.statement.insert.Insert;
 import net.sf.jsqlparser.statement.replace.Replace;
 import net.sf.jsqlparser.statement.select.Select;
+import net.sf.jsqlparser.statement.update.Update;
+import net.sf.jsqlparser.statement.update.UpdateSet;
 import net.sf.jsqlparser.util.SelectUtils;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 public class StatementAdapter extends StatementVisitorAdapter {
 
@@ -24,13 +33,15 @@ public class StatementAdapter extends StatementVisitorAdapter {
 
     @Override
     public void visit(Insert insert) {
-        insert.addColumns(parser.getColumns());
+        insert.addColumns( parser.getColumns());
         insert.setTable(queryBuilder.getTable());
 
-        final ExpressionList list = new ExpressionList();
-        /*list.addExpressions(queryBuilder.getExpressions());*/
+        final ExpressionList expressionList = new ExpressionList();
+        expressionList.addExpressions(Arrays.stream(queryBuilder.getValues())
+                .map(StringValue::new)
+                .toArray(StringValue[]::new));
 
-        insert.setItemsList(list);
+        insert.setItemsList(expressionList);
 
         queryBuilder.setQuery(insert.toString());
     }
@@ -47,6 +58,7 @@ public class StatementAdapter extends StatementVisitorAdapter {
     @Override
     public void visit(CreateTable createTable) {
         createTable.setTable(queryBuilder.getTable());
+        createTable.setColumns(Arrays.asList(queryBuilder.getColumns()));
         /*createTable.setColumnDefinitions(queryBuilder.getColumnDefinitions());*/
 
         queryBuilder.setQuery(createTable.toString());
@@ -66,5 +78,22 @@ public class StatementAdapter extends StatementVisitorAdapter {
 
         /*final ExpressionAdapter itemsListVisitor = new ExpressionAdapter(queryBuilder);
         replace.getItemsList().accept(itemsListVisitor);*/
+    }
+
+    @Override
+    public void visit(Update update) {
+        update.setTable(queryBuilder.getTable());
+        update.setWhere(queryBuilder.getWhereExpression());
+
+        final String[] values = queryBuilder.getValues();
+        final String[] columns = queryBuilder.getColumns();
+
+        for (String column : columns) {
+            for (String value : values) {
+                update.addUpdateSet(new UpdateSet(new Column(column), new StringValue(value)));
+            }
+        }
+
+        queryBuilder.setQuery(update.toString());
     }
 }

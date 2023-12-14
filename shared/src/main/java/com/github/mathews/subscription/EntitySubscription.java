@@ -50,4 +50,16 @@ public class EntitySubscription {
     public Object getValue(Object clazz, Field field) {
         return FieldUtils.readDeclaredField(clazz, field.getName(), true);
     }
+
+    public String[] getColumnsAsString() {
+        return columns.stream()
+            .map(Column::name)
+            .toArray(String[]::new);
+    }
+
+    public String[] getValuesAsString(Object clazz) {
+        return fields.stream()
+            .map(field -> getValue(clazz, field).toString())
+            .toArray(String[]::new);
+    }
 }

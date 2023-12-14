@@ -13,7 +13,7 @@ public final class QueryBuilderParser {
 
     public Column[] getColumns() {
         return Arrays.stream(queryBuilder.getColumns())
-                .map(Column::new)
-                .toArray(Column[]::new);
+            .map(Column::new)
+            .toArray(Column[]::new);
     }
 }

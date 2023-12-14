@@ -14,7 +14,7 @@ public class SelectAdapter extends SelectVisitorAdapter {
 
     @Override
     public void visit(PlainSelect plainSelect) {
-        plainSelect.setLimit(new Limit().withOffset(new LongValue(builder.getLimit())));
+        if (builder.getLimit() > 0) plainSelect.setLimit(new Limit().withOffset(new LongValue(builder.getLimit())));
         plainSelect.setWhere(builder.getWhereExpression());
     }
 }

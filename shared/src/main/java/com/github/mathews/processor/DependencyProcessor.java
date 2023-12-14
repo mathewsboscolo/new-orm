@@ -9,6 +9,7 @@ import java.io.File;
 import java.io.FilenameFilter;
 import java.net.URLClassLoader;
 import java.util.Objects;
+import java.util.concurrent.CompletableFuture;
 
 @Getter
 public class DependencyProcessor {
@@ -21,8 +22,10 @@ public class DependencyProcessor {
         this.dependencies = dependencies;
     }
 
-    public DependencyProcessor download() {
-        if (!folder.isDirectory()) return this;
+    public CompletableFuture<DependencyProcessor> download() {
+        if (!folder.isDirectory()) {
+            if (!folder.mkdirs()) throw new RuntimeException("Failed to create dependency folder");
+        }
 
         for (String rawDependency : dependencies) {
             final Dependency dependency = parseDependency(rawDependency.split(":"));
@@ -36,7 +39,7 @@ public class DependencyProcessor {
             }
             dependency.download(folder);
         }
-        return this;
+        return CompletableFuture.completedFuture(this);
     }
 
     @SneakyThrows
@@ -48,6 +51,7 @@ public class DependencyProcessor {
             if (!file.getName().endsWith(".jar")) continue;
 
             ClassLoaderHelper.addURL(systemClassLoader, file.toURI());
+            System.out.println("Added " + file.getName() + " to classpath");
         }
     }
 
